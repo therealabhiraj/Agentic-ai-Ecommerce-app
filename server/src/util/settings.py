@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     STRIPE_SECRET_KEY: str
     STRIPE_PUBLISHABLE_KEY: str
     STRIPE_WEBHOOK_SECRET:str
+    FRONTEND_URL: str
 
 
 settings = Settings()
