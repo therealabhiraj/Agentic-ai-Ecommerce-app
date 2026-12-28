@@ -121,11 +121,8 @@ async def create_order(order_data:OrderDTO,user:User):
             allowed_payment_method_types=["card", "upi","amazon_pay"],
             line_items=line_items,
             mode="payment",
-            success_url=(
-                f"{settings.FRONTEND_URL.rstrip('/')}/checkout/success"
-                "?session_id={CHECKOUT_SESSION_ID}"
-            ),
-            cancel_url=f"{settings.FRONTEND_URL.rstrip('/')}/checkout/cancel",
+            success_url="http://localhost:3000/checkout/success?session_id={CHECKOUT_SESSION_ID}",
+            cancel_url="http://localhost:3000/checkout/cancel",
             metadata={
                 "order_id": str(new_order.id),
                 "user_id": str(user.id),
@@ -303,10 +300,10 @@ async def create_single_product_order(
             ],
             mode="payment",
             success_url=(
-                f"{settings.FRONTEND_URL.rstrip('/')}/checkout/success"
+                "http://localhost:3000/checkout/success"
                 "?session_id={CHECKOUT_SESSION_ID}"
             ),
-            cancel_url=f"{settings.FRONTEND_URL.rstrip('/')}/checkout/cancel",
+            cancel_url="http://localhost:3000/checkout/cancel",
             metadata={
                 "order_id": str(new_order.id),
                 "user_id": str(user.id),
