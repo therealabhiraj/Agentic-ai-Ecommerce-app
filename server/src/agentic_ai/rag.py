@@ -6,8 +6,11 @@ from src.util.settings import settings
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
+import os
 
 load_dotenv()
+NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
+
 client = MongoClient(settings.MONGO_ATLAS_DB_CONNECTION)
 db_name = "fastapi_ecommerce"
 collection_name = "products_ai_experiment"
@@ -28,6 +31,8 @@ embedding_model = GoogleGenerativeAIEmbeddings(
 model = ChatNVIDIA(
     model="nvidia/nemotron-3.5-super-vl-120b-a12b",
     timeout=600,
+    nvidia_api_key=NVIDIA_API_KEY
+    
 )
 parser = StrOutputParser()
 
