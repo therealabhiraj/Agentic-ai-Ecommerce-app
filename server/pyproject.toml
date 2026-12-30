@@ -20,6 +20,7 @@ dependencies = [
     "langchain-text-splitters>=1.2.0",
     "langgraph>=1.2.25",
     "langgraph-checkpoint-mongodb>=0.5.0",
+    "langsmith>=0.18.4",
     "pwdlib[argon2]>=0.3.1",
     "pydantic-settings>=2.16.1",
     "pyjwt>=2.15.1",
